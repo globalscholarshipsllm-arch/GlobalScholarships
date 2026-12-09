@@ -30,7 +30,7 @@ development only. It is ignored in production builds.
 
 ## Connect Supabase (required for real data)
 1. Create a project at https://supabase.com.
-2. In the SQL Editor, run ALL FIVE migrations (001–005) in `supabase/migrations/` in
+2. In the SQL Editor, run ALL SIX migrations (001–006) in `supabase/migrations/` in
    filename order (`202612090001` … `202612090004`)
    (or `supabase link` + `supabase db push` with the Supabase CLI).
    Later migrations add exact-deadline fields, the

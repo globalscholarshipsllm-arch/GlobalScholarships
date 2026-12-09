@@ -91,7 +91,7 @@ Verify a deployment with `GET /api/health`:
 No secrets or database internals are exposed by this endpoint.
 
 ## 8. Live verification (Phase 1.3)
-After applying migrations 001–005 and setting `.env.local`:
+After applying migrations 001–006 and setting `.env.local`:
 ```bash
 npm run verify:live
 # optional authenticated checks with a non-admin test user:
