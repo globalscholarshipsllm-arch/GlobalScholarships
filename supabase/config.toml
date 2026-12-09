@@ -1,0 +1,28 @@
+# Supabase CLI configuration for GLOBAL SCHOLARSHIPS.
+# With this file present, the CLI workflow is:
+#   supabase link --project-ref <your-project-ref>
+#   supabase db push        # applies migrations 001-005 in filename order
+# (No `supabase init` needed in this repo. Local stack: `supabase start`.)
+project_id = "global-scholarships"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+# No auth UI ships yet: keep public sign-ups off until that phase.
+enable_signup = false
+
+[storage]
+enabled = false
