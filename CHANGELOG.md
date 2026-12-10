@@ -1,5 +1,12 @@
 # Changelog — GLOBAL SCHOLARSHIPS
 
+## Phase 1.4.1 (v5.3.2) — 10 Dec 2026 — contact form (source only, not deployed)
+- Owner chose a contact form over a public email address. Migration 008
+  `contact_messages` (anon insert-only RLS, admin review), `POST /api/contact`
+  with validation, honeypot, minimum fill time and best-effort per-IP rate
+  limit; success only on actual insert. Privacy policy updated accordingly.
+- Docs require migrations 001–008. Tests: unit 58/58, local DB 37/37.
+
 ## Phase 1.3 (v5.3.0) — 9 Dec 2026 — PREPARED, NOT LIVE VERIFIED
 - `scripts/verify-live-supabase.mjs` (`npm run verify:live`) for live
   anon/authenticated RLS and RPC verification once a project exists.
