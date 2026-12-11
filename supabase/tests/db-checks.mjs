@@ -66,7 +66,9 @@ try {
   const es = async (a) => (await db.query(`select public.effective_status($1,$2,$3,$4,$5) v`, a)).rows[0].v;
   check("SQL closing_soon no deadline -> awaiting_confirmation", await es(["closing_soon", null, null, null, "fixed"]) === "awaiting_confirmation");
   check("SQL open no deadline fixed -> awaiting_confirmation", await es(["open", null, null, null, "fixed"]) === "awaiting_confirmation");
-  check("SQL open varies_by_program no deadline -> open", await es(["open", null, null, null, "varies_by_program"]) === "open");
+  check("SQL open varies_by_program no deadline -> awaiting_confirmation", await es(["open", null, null, null, "varies_by_program"]) === "awaiting_confirmation");
+  check("SQL open annual no deadline -> awaiting_confirmation", await es(["open", null, null, null, "annual"]) === "awaiting_confirmation");
+  check("SQL open rolling type no deadline -> open", await es(["open", null, null, null, "rolling"]) === "open");
   check("SQL rolling preserved", await es(["rolling", null, null, null, "rolling"]) === "rolling");
   check("SQL exact far + date near -> open (exact wins)",
     await es(["open", null, add(10), addTs(60), "fixed"]) === "open");
@@ -146,6 +148,32 @@ try {
     await rejected(`update public.scholarships set last_verified_at=now()+interval '30 days' where slug='two-days-exact'`));
   check("http official_url on published record rejected",
     await rejected(`update public.scholarships set official_url='http://example.org/' where slug='two-days-exact'`));
+  // Migration 008 contact messages RLS
+  await db.query(`set role anon`);
+  let anonInsert = true;
+  try { await db.query(`insert into public.contact_messages(name,email,subject,message)
+    values ('Ayesha Khan','ayesha@example.com','Correction','The deadline differs from the official page.')`); }
+  catch { anonInsert = false; }
+  check("anon can insert contact message", anonInsert);
+  let anonSelectDenied = false;
+  try { await db.query(`select * from public.contact_messages`); } catch { anonSelectDenied = true; }
+  check("anon cannot select contact messages", anonSelectDenied);
+  let anonBadEmail = false;
+  try { await db.query(`insert into public.contact_messages(name,email,subject,message)
+    values ('Bad Email','not-an-email','Subject','A sufficiently long message body.')`); }
+  catch { anonBadEmail = true; }
+  check("anon contact insert rejects invalid email", anonBadEmail);
+  await db.query(`reset role`);
+  await db.query(`set role authenticated`);
+  await db.query(`select set_config('test.jwt', '{"app_metadata":{}}', false)`);
+  let nonAdminDenied = false;
+  try { const r = await db.query(`select * from public.contact_messages`);
+    nonAdminDenied = r.rowCount === 0; } catch { nonAdminDenied = true; }
+  check("authenticated non-admin cannot read contact messages", nonAdminDenied);
+  await db.query(`select set_config('test.jwt', '{"app_metadata":{"role":"admin"}}', false)`);
+  const adminMsgs = await db.query(`select email from public.contact_messages`);
+  check("admin can read contact messages", adminMsgs.rowCount === 1);
+  await db.query(`reset role`);
 } catch (err) { console.error("FATAL", err.message); fail++; }
 finally {
   console.log(`\n${pass} passed, ${fail} failed`);

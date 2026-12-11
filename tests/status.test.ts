@@ -71,9 +71,11 @@ test("open without a deadline: fixed/unknown type needs confirmation", () => {
   assert.equal(effectiveStatus(s({ status: "open", deadline_type: "not_announced" }), NOW), "awaiting_confirmation");
   assert.equal(effectiveStatus(s({ status: "open" }), NOW), "awaiting_confirmation");
 });
-test("open with genuinely no single deadline stays open; rolling preserved", () => {
-  assert.equal(effectiveStatus(s({ status: "open", deadline_type: "varies_by_program" }), NOW), "open");
-  assert.equal(effectiveStatus(s({ status: "open", deadline_type: "annual" }), NOW), "open");
+test("open with varies/annual deadline type but no deadline needs confirmation; rolling preserved", () => {
+  // Phase 1.4.1: varies_by_program/annual do not prove an active window.
+  assert.equal(effectiveStatus(s({ status: "open", deadline_type: "varies_by_program" }), NOW), "awaiting_confirmation");
+  assert.equal(effectiveStatus(s({ status: "open", deadline_type: "annual" }), NOW), "awaiting_confirmation");
+  assert.equal(effectiveStatus(s({ status: "open", deadline_type: "rolling" }), NOW), "open");
   assert.equal(effectiveStatus(s({ status: "rolling", deadline_type: "rolling" }), NOW), "rolling");
 });
 test("invalid deadline values are treated as missing, not imminent or open", () => {
