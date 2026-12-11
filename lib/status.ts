@@ -120,12 +120,15 @@ export function effectiveStatus(s: StatusInput, now = new Date()): ScholarshipSt
   // open / closing_soon / (upcoming whose opening date has arrived).
   // A missing/invalid deadline must never manufacture "open":
   // - closing_soon without a valid deadline is unsubstantiated;
-  // - open without a deadline is only trusted when the deadline genuinely
-  //   has no single date (rolling / varies by programme / annual cycle).
+  // - open without a deadline is only trusted for genuinely rolling
+  //   admissions. "Varies by programme" and "annual" say nothing about
+  //   whether an application window is active right now, so without a
+  //   concrete deadline they are awaiting confirmation, never "Open"
+  //   (Phase 1.4.1: Erasmus Mundus showed Open + deadline not confirmed).
   // Anything else needs confirmation.
   const days = daysUntilDeadline(s, now);
   if (days == null) {
-    const noSingleDeadline = ["rolling", "varies_by_program", "annual"].includes(s.deadline_type ?? "");
+    const noSingleDeadline = s.deadline_type === "rolling";
     return s.status !== "closing_soon" && noSingleDeadline ? "open" : "awaiting_confirmation";
   }
   if (days <= 30) return "closing_soon";

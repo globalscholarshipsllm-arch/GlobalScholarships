@@ -28,6 +28,8 @@ export function deadlineLabel(s: { application_deadline: string | null; applicat
   const date = validDateOnly(s.application_deadline) ? formatDate(s.application_deadline) : null;
   if (date) return `Deadline date: ${date} — verify the provider's exact cutoff time and timezone`;
   if (s.deadline_type === "rolling") return "Rolling deadline — no fixed closing date announced";
+  if (s.deadline_type === "varies_by_program") return "Deadline varies by programme — check the individual programme deadline on the official source";
+  if (s.deadline_type === "annual") return "Annual application cycle — next deadline not confirmed, check the official source";
   if (s.deadline_type === "not_announced") return "Deadline not yet announced";
   return "Deadline not confirmed — check the official source";
 }
