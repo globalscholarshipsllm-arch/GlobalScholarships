@@ -1,7 +1,8 @@
 # GitHub Setup — GLOBAL SCHOLARSHIPS
 
-> Existing repository: https://github.com/danyaltajori/Scholarships-Pakistan
-> Nothing has been pushed from this workspace. Do not overwrite the
+> Current repository: https://github.com/globalscholarshipsllm-arch/GlobalScholarships
+> (the older danyaltajori/Scholarships-Pakistan repo is a separate legacy
+> site and is not this project's source). Do not overwrite the
 > repository or delete branches; push only with the owner's explicit
 > authorization, after inspecting what is already there (`git fetch` +
 > compare histories first — if histories are unrelated, agree a merge
@@ -22,7 +23,7 @@
 # in the project folder (git is already initialised locally)
 git add -A && git commit -m "GLOBAL SCHOLARSHIPS Phase 1"
 # create an empty repo on github.com (no README), then:
-git remote add origin https://github.com/danyaltajori/Scholarships-Pakistan.git
+git remote add origin https://github.com/globalscholarshipsllm-arch/GlobalScholarships.git
 git branch -M main
 git push -u origin main
 ```

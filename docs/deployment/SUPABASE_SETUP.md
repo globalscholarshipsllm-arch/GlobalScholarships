@@ -1,8 +1,10 @@
 # Supabase Setup — GLOBAL SCHOLARSHIPS
 
-> Status: **not yet connected.** No live Supabase project exists for this
-> codebase yet. Migrations were verified against a local PostgreSQL with
-> Supabase roles stubbed (`supabase/tests/db-checks.mjs`), not live Supabase.
+> Status: **live and connected** (verified 9–11 Dec 2026). The live
+> Supabase project `global-scholarships-dev` (Mumbai, ap-south-1) has
+> migrations 001–008 applied (001–006 on 9 Dec 2026; 007–008 on
+> 10 Dec 2026) and serves the public website. The steps below remain the
+> procedure for setting up a new environment from scratch.
 
 ## 1. Create the project (account owner action)
 1. https://supabase.com → New project, in your own organisation.
@@ -16,7 +18,16 @@
 
 ## 2. Apply migrations (in order — see DATABASE_MIGRATIONS.md)
 SQL Editor → run each file in `supabase/migrations/` in filename order
-(001 → 002 → 003 → 004 → 005 — all five, in filename order), or with
+— all eight migrations, in this exact order:
+1. `202612090001_initial_schema.sql`
+2. `202612090002_corrections.sql`
+3. `202612090003_final_corrections.sql`
+4. `202612090004_deadline_priority_fix.sql`
+5. `202612090005_validation_hardening.sql`
+6. `202612090006_api_grants.sql`
+7. `202612100007_status_varies_by_program.sql`
+8. `202612100008_contact_messages.sql`
+Or with
 the Supabase CLI (this repo includes `supabase/config.toml`, so no
 `supabase init` is needed; if you ever start from a folder without it,
 run `supabase init` first):
@@ -80,7 +91,9 @@ buckets until a phase needs files, and then with explicit policies.
 ## 7. Environment variables
 Local `.env.local` and Vercel (Production + Preview):
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (anon/publishable
-only), `NEXT_PUBLIC_SITE_URL`, optional `NEXT_PUBLIC_CONTACT_EMAIL`,
+only), `NEXT_PUBLIC_SITE_URL`,
+(optional legacy `NEXT_PUBLIC_CONTACT_EMAIL` — not read by current code;
+the contact form needs no email address),
 `NEXT_PUBLIC_USE_SAMPLE_DATA=false`.
 
 Verify a deployment with `GET /api/health`:

@@ -1,7 +1,11 @@
 # Vercel Deployment — GLOBAL SCHOLARSHIPS
 
-> Status: **not deployed.** No deployment has been performed; the steps
-> below need the owner's Vercel (and usually GitHub) account.
+> Status: **deployed and public** at
+> https://global-scholarships-globalscholarshipsllm-7560.vercel.app
+> (Vercel project `global-scholarships`, linked to GitHub repo
+> globalscholarshipsllm-arch/GlobalScholarships; pushes to `main` deploy
+> to production). The steps below document how it was set up and how to
+> reproduce it.
 
 ## Compatibility (verified locally)
 Next.js 15 App Router, no custom server, no required server-only secrets,
