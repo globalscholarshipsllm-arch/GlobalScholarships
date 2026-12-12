@@ -1,15 +1,21 @@
-# RLS Security Report — GLOBAL SCHOLARSHIPS (Phase 1.2)
-Verified locally against PostgreSQL with Supabase roles stubbed
-(`supabase/tests/db-checks.mjs`, 30 checks). **Live Supabase: NOT VERIFIED** (Phase 1.3: run `npm run verify:live` against the real project)
-(no project connected yet) — re-run equivalents with the real anon key.
+# RLS Security Report — GLOBAL SCHOLARSHIPS (updated Phase 1.4.2)
+Verified locally against embedded PostgreSQL with Supabase roles stubbed
+(`supabase/tests/db-checks.mjs`, **37/37 checks**, migrations 001–008,
+rerun 11 Dec 2026). Live Supabase additionally verified with
+`npm run verify:live` (anon key): PASS 5/5 — published-only reads, anon
+insert into scholarships denied, verification queue denied to anon.
+Migrations 001–008 are applied to the live project (007–008 on
+10 Dec 2026). Local DB results are not a substitute for live checks;
+both are reported separately.
 
-## Policy summary (migrations 001–005)
+## Policy summary (migrations 001–008)
 | Table | Anon | Authenticated (non-admin) | Admin (`app_metadata.role='admin'`) |
 |---|---|---|---|
 | scholarships | SELECT published only | SELECT published only; writes affect 0 rows | Full CRUD (publication guards still apply) |
 | countries/providers/universities | SELECT only rows attached to a published scholarship | Same as anon | All rows + writes |
 | scholarship_sources / eligibility | SELECT only for published scholarships | Same as anon | Full CRUD |
 | scholarship_verification_queue (view) | Denied | 0 rows | All rows |
+| contact_messages (008) | INSERT only, no read | No access | Full CRUD (review/delete) |
 
 ## Key properties (all DB-tested locally)
 - RLS enabled on every table; explicit grants (no reliance on defaults).
@@ -25,7 +31,8 @@ Verified locally against PostgreSQL with Supabase roles stubbed
   have owner-scoped policies (`auth.uid() = user_id`) before any UI ships.
 
 ## Residual risks
-- Live-project settings (sign-ups enabled, redirect allow-list, backups)
-  must be configured per SUPABASE-SETUP.md when the project is created.
+- Live-project settings (sign-ups, redirect allow-list, backups) should
+  be re-checked per SUPABASE-SETUP.md; public sign-ups should stay
+  disabled until an auth phase ships.
 - Homepage ISR cache 15 minutes: unpublishing can remain visible in cached
   homepage HTML for up to 15 minutes (detail/listing queries are live).
