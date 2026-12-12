@@ -1,8 +1,16 @@
 /**
- * Database types mirroring supabase/migrations 001–005.
- * Regenerate from the live project once connected (owner action):
+ * INCOMPLETE historical/manual snapshot — do NOT rely on this file as a
+ * complete description of the current schema.
+ *
+ * This hand-maintained snapshot dates from migrations 001–005. It has NOT
+ * been regenerated against migrations 006–008 and is missing, among other
+ * things, the `contact_messages` table added by migration 008. Columns,
+ * functions or policies added/changed by later migrations may also be
+ * absent or stale here. No definitions have been invented to fill the gaps.
+ *
+ * Before relying on these types, regenerate them from the authorized live
+ * schema (owner action):
  *   supabase gen types typescript --project-id <ref> > types/database.ts
- * Until then this hand-maintained version matches the migration schema.
  */
 export interface Database {
   public: {

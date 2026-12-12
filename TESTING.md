@@ -1,6 +1,28 @@
 # Testing Report — GLOBAL SCHOLARSHIPS
 
-## Latest results — Phase 1.3 (v5.3.0), 9 Dec 2026 — PREPARED, NOT LIVE VERIFIED
+## Latest results — Phase 1.4.2 final audit corrections (v5.3.4), 12 Dec 2026
+Documentation/release-hygiene-only release; application code unchanged
+from v5.3.2 (comment-only header change in `types/database.ts` and
+`scripts/verify-live-supabase.mjs`). Local checks rerun 12 Dec 2026:
+unit 58/58, lint, typecheck, build, local DB 37/37 — all PASS. Live
+checks below were NOT rerun in v5.3.4 (no live changes authorized).
+
+## Phase 1.4.2 (v5.3.3), 11 Dec 2026
+Documentation-only release; application code unchanged from v5.3.2.
+Results are separated by environment — local results are never presented
+as live verification.
+
+| Environment | Check | Result |
+|---|---|---|
+| Local | `npm test` | PASS — **58/58** (rerun 11 Dec 2026) |
+| Local | `npm run lint` | PASS — clean (rerun) |
+| Local | `npm run typecheck` | PASS (rerun) |
+| Local | `npm run build` | PASS (rerun) |
+| Local DB | `supabase/tests/db-checks.mjs`, embedded PostgreSQL, migrations 001–008, Supabase roles stubbed | PASS — **37/37** (rerun 11 Dec 2026) |
+| Live Supabase | `npm run verify:live` (anon key) | PASS 5/5 (last run by operator; total=10 at that run, 12 published since 10 Dec 2026). Not rerun in Phase 1.4.2 — this phase made no live changes. |
+| Deployed site | Homepage, listing, detail, `/api/health`, contact form test submission | PASS — verified live 10–11 Dec 2026 by operator (health ok/reachable; contact submission stored). Not rerun in Phase 1.4.2. |
+
+## Historical — Phase 1.3 (v5.3.0), 9 Dec 2026 — PREPARED, NOT LIVE VERIFIED (at that time)
 Live Supabase migration/RLS/auth tests: **NOT RUN** (no credentials).
 `npm run verify:live` executed offline only: no-config → exit 2;
 bogus URL → FAIL/exit 1 (honest failure reporting). Local results below

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Live Supabase verification (Phase 1.3) — run AFTER applying migrations
- * 001-005 to a real project. Uses ONLY the anon/publishable key, exactly
+ * Live Supabase verification — run AFTER applying all eight migrations
+ * (001-008) to a real project. Uses ONLY the anon/publishable key, exactly
  * like a public visitor. Never put the service-role key in these variables.
  *
  * Usage:

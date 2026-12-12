@@ -1,7 +1,11 @@
 # Supabase CLI configuration for GLOBAL SCHOLARSHIPS.
 # With this file present, the CLI workflow is:
 #   supabase link --project-ref <your-project-ref>
-#   supabase db push        # applies migrations 001-005 in filename order
+#   supabase db push        # applies all eight migrations (001-008) in filename order:
+#     202612090001_initial_schema.sql, 202612090002_corrections.sql,
+#     202612090003_final_corrections.sql, 202612090004_deadline_priority_fix.sql,
+#     202612090005_validation_hardening.sql, 202612090006_api_grants.sql,
+#     202612100007_status_varies_by_program.sql, 202612100008_contact_messages.sql
 # (No `supabase init` needed in this repo. Local stack: `supabase start`.)
 project_id = "global-scholarships"
 
