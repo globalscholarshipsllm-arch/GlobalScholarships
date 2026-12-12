@@ -31,7 +31,7 @@ development only. It is ignored in production builds.
 ## Connect Supabase (required for real data)
 1. Create a project at https://supabase.com.
 2. In the SQL Editor, run ALL EIGHT migrations (001–008) in `supabase/migrations/` in
-   filename order (`202612090001` … `202612090004`)
+   filename order (`202612090001` … `202612100008`)
    (or `supabase link` + `supabase db push` with the Supabase CLI).
    Later migrations add exact-deadline fields, the
    awaiting-confirmation/suspended statuses, publication guards, and the
@@ -54,8 +54,12 @@ development only. It is ignored in production builds.
    set `last_verified_at`, then set `published = true`. A URL alone never
    counts as verification. Public visitors can read **published** rows only
    (RLS + explicit grants); unpublished rows are invisible via the anon key,
-   and anon cannot insert/update/delete anything.
-5. Optional: set `NEXT_PUBLIC_CONTACT_EMAIL` to enable the Contact page.
+   and anon cannot insert/update/delete scholarships (its only write
+   grant is submitting the contact form, migration 008).
+5. Contact page: the built-in contact form works once migration 008 is
+   applied — no email address is needed or published. Messages are stored
+   in `contact_messages` and readable only by an admin (see
+   "Contact form" below).
 
 Without Supabase credentials the site renders honestly: a "database not
 connected" notice, empty states, and **no** invented listings or statistics.
@@ -92,9 +96,12 @@ docs/           Screenshots (sample-data preview)
 ## Deployment (Vercel)
 1. Push to GitHub, import the repo in Vercel (framework preset: Next.js).
 2. Set env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
-   `NEXT_PUBLIC_SITE_URL=https://your-domain`, optional
-   `NEXT_PUBLIC_CONTACT_EMAIL`. Do **not** set sample-data in production.
-3. Deploy. Run migrations against the production Supabase project first.
+   `NEXT_PUBLIC_SITE_URL=https://your-domain`,
+   `NEXT_PUBLIC_USE_SAMPLE_DATA=false`. (`NEXT_PUBLIC_CONTACT_EMAIL` is a
+   legacy placeholder not read by current code — the contact form needs no
+   email address; leave it unset.)
+3. Deploy. Apply all eight migrations (001–008, filename order) to the
+   production Supabase project first. (Already done for the live site.)
 
 ## Data accuracy rules (enforced in code + schema)
 No invented scholarships/deadlines/funding/statistics; homepage stats are
@@ -147,3 +154,37 @@ page, so an out-of-range page reports the true total with no rows.
 - [GitHub setup](docs/deployment/GITHUB_SETUP.md)
 - [Vercel deployment](docs/deployment/VERCEL_DEPLOYMENT.md)
 - [Security audit](docs/deployment/SECURITY_AUDIT.md)
+
+## Contact form
+`/contact` submits to `POST /api/contact`. The route validates input
+server-side (name 2–100 chars, valid email ≤254, subject 3–150, message
+10–5000; per-field 400 errors), silently drops honeypot-filled or
+under-3-second submissions (fake success, nothing stored), and applies a
+best-effort per-IP rate limit (3/hour, in-memory — on serverless hosting
+this is per-instance and therefore not a hard guarantee). A message is
+stored in Supabase `contact_messages` (migration 008) and success is
+reported only when the insert actually succeeds (502 on insert failure,
+503 when Supabase is not configured). Only an admin
+(`app_metadata.role = 'admin'`) can read or delete messages in the
+Supabase dashboard; submitters cannot read any messages. There is no
+public contact email address and no email notification — messages are
+reviewed manually by the owner, with no automatic reply and no promised
+response time. Messages are kept until the owner reviews and deletes
+them; no fixed retention period is claimed. A deletion request sent via
+the form from the same email address does not by itself verify identity,
+so the owner may ask for reasonable confirmation before deleting.
+
+## Database types
+`types/database.ts` is an incomplete historical/manual snapshot from
+migrations 001–005 — it does not include `contact_messages` (migration
+008) and must be regenerated from the authorized live schema
+(`supabase gen types typescript --project-id <ref> > types/database.ts`)
+before being relied on. See the header comment in that file.
+
+## Release status
+v5.3.4 (Phase 1.4.2 final audit corrections; documentation/release
+hygiene only, no functional change from v5.3.2/v5.3.3). Live site:
+https://global-scholarships-globalscholarshipsllm-7560.vercel.app —
+migrations 001–008 applied live, contact form live-verified
+11 Dec 2026, 12 scholarships published. Source repository:
+https://github.com/globalscholarshipsllm-arch/GlobalScholarships

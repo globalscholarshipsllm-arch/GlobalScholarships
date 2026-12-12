@@ -1,6 +1,28 @@
 # Changelog — GLOBAL SCHOLARSHIPS
 
-## Phase 1.4.1 (v5.3.2) — 10 Dec 2026 — contact form (source only, not deployed)
+## Phase 1.4.2 final audit corrections (v5.3.4) — 12 Dec 2026 — documentation/release hygiene only
+- Setup instructions (SUPABASE-SETUP.md, docs/deployment/SUPABASE_SETUP.md,
+  supabase/config.toml) now list all eight migrations (001–008) in
+  filename order; environment docs corrected to the variables the code
+  actually reads (legacy `NEXT_PUBLIC_CONTACT_EMAIL` not read; contact
+  form is the contact mechanism).
+- `types/database.ts` header now states it is an incomplete
+  historical/manual snapshot (001–005 era, missing `contact_messages`)
+  that must be regenerated from the authorized live schema before use.
+  No table definitions invented.
+- Generated `tsconfig.tsbuildinfo` removed from the release package
+  (already covered by the `*.tsbuildinfo` .gitignore rule).
+- No application, migration, RLS, auth or status-logic changes; no live
+  Supabase, GitHub or Vercel changes.
+
+## Phase 1.4.2 (v5.3.3) — 11 Dec 2026 — documentation correction only
+- No application, migration, RLS or status-logic changes. Docs corrected
+  to the verified live state: migrations 001–008 applied live (007–008 on
+  10 Dec 2026), v5.3.2 deployed and contact form live-verified
+  11 Dec 2026, 12 scholarships published, correct GitHub repository.
+- Tests rerun: unit 58/58, lint, typecheck, build, local DB 37/37.
+
+## Phase 1.4.1 (v5.3.2) — 10 Dec 2026 — contact form (deployed 10–11 Dec 2026)
 - Owner chose a contact form over a public email address. Migration 008
   `contact_messages` (anon insert-only RLS, admin review), `POST /api/contact`
   with validation, honeypot, minimum fill time and best-effort per-IP rate
