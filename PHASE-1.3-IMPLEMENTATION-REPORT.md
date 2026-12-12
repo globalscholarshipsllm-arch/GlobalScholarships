@@ -1,4 +1,8 @@
 # Phase 1.3 Implementation Report — GLOBAL SCHOLARSHIPS
+
+> Historical record of that phase. Statements about migrations,
+> deployment and live status describe that time only and are superseded
+> by README.md and PHASE-1.4.2-RELEASE-REPORT.md.
 Baseline v5.2.1 → v5.3.0. **Status: PREPARED — NOT LIVE VERIFIED.**
 No Supabase credentials were available in this environment; no live
 connection, migration execution, GitHub push, or deployment occurred.

@@ -1,4 +1,8 @@
 # Phase 1.2 Implementation Report — GLOBAL SCHOLARSHIPS
+
+> Historical record of that phase. Statements about migrations,
+> deployment and live status describe that time only and are superseded
+> by README.md and PHASE-1.4.2-RELEASE-REPORT.md.
 Baseline v5.1.1 → **v5.2.0**. Code-complete; **not** production-deployed.
 No live Supabase, GitHub push, or Vercel deployment has occurred.
 

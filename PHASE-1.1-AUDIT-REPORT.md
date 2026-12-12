@@ -1,4 +1,8 @@
 # Phase 1.1 (v5.1) Audit Report — GLOBAL SCHOLARSHIPS
+
+> Historical record of that phase. Statements about migrations,
+> deployment and live status describe that time only and are superseded
+> by README.md and PHASE-1.4.2-RELEASE-REPORT.md.
 Date: 9 Dec 2026. Scope: full source, 4→5 migrations, status/deadline logic,
 Supabase clients/queries, RLS/admin, search/filter/sort/pagination, types,
 tests, env/docs. Live Supabase/Vercel do not exist yet and were NOT audited.

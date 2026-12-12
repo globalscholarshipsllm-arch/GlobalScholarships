@@ -144,3 +144,10 @@ The owner chose a contact form instead of publishing a public email address.
   authorization. The form will only store messages once migration 008 is
   applied to the live Supabase project and this version is deployed; until
   then the live site still shows the v5.3.1 contact page.
+
+## Postscript (11 Dec 2026)
+Migration 007, migration 008 and the Erasmus status update were applied
+live on 10 Dec 2026 with owner authorization; v5.3.2 was deployed and
+the contact form live-verified with a test submission on 11 Dec 2026.
+Statements above about "not pushed / not deployed" describe the state at
+the time of writing only.
